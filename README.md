@@ -2,12 +2,14 @@
 
 ### Intelligent Priority-Based Task Scheduling and Resource Management System
 
-![Java](https://img.shields.io/badge/Java-21-orange)
-![Maven](https://img.shields.io/badge/Build-Maven-blue)
-![JUnit](https://img.shields.io/badge/JUnit-5-green)
+[![TaskFlow CI](https://github.com/atharva-hundiwale/taskflow/actions/workflows/ci.yml/badge.svg)](https://github.com/atharva-hundiwale/taskflow/actions/workflows/ci.yml)
+[![Latest Release](https://img.shields.io/github/v/release/atharva-hundiwale/taskflow)](https://github.com/atharva-hundiwale/taskflow/releases/latest)
+![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
+![Maven](https://img.shields.io/badge/Maven-Build-C71A36?logo=apachemaven)
+![JUnit](https://img.shields.io/badge/JUnit-5-25A162?logo=junit5)
 ![Tests](https://img.shields.io/badge/Tests-141%20Passed-brightgreen)
 ![Coverage](https://img.shields.io/badge/Instruction%20Coverage-96%25-brightgreen)
-![Version](https://img.shields.io/badge/Version-V1-blue)
+![Last Commit](https://img.shields.io/github/last-commit/atharva-hundiwale/taskflow)
 
 TaskFlow is a Java-based workload scheduling simulator that manages
 computational tasks according to priority, waiting time and available
