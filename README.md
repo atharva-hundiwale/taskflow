@@ -449,7 +449,7 @@ mvn clean verify
 ### Run the Application
 
 ```bash
-java -jar target/taskflow-1.0.0-SNAPSHOT.jar
+java -jar target/taskflow-1.0.0.jar
 ```
 
 ---
