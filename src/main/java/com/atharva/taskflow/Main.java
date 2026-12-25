@@ -1,47 +1,41 @@
 package com.atharva.taskflow;
 
-import com.atharva.taskflow.model.Task;
-import com.atharva.taskflow.model.TaskPriority;
+import com.atharva.taskflow.execution.ExecutionEngine;
+import com.atharva.taskflow.resource.ResourceManager;
+import com.atharva.taskflow.scheduler.TaskScheduler;
+import com.atharva.taskflow.service.TaskManager;
+import com.atharva.taskflow.ui.ConsoleDashboard;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        System.out.println("================================");
-        System.out.println("           TASKFLOW V1");
-        System.out.println("================================");
+        // Initialize task management
+        TaskManager taskManager = new TaskManager();
 
-        // Create a task
-        Task task1 = new Task(
-                101,
-                "AI Model Training",
-                TaskPriority.HIGH,
-                4,
-                8192,
-                10000
+        // Initialize priority scheduler
+        TaskScheduler scheduler = new TaskScheduler();
+
+        // Initialize simulated server resources
+        ResourceManager resources =
+                new ResourceManager(8, 16384);
+
+        // Initialize execution engine
+        ExecutionEngine engine = new ExecutionEngine(
+                taskManager,
+                scheduler,
+                resources
         );
 
-        System.out.println("\nTask Created:");
-        System.out.println(task1);
+        // Initialize console dashboard
+        ConsoleDashboard dashboard = new ConsoleDashboard(
+                taskManager,
+                scheduler,
+                resources,
+                engine
+        );
 
-        // Queue task
-        task1.queue();
-        System.out.println("\nTask Status: " + task1.getStatus());
-
-        // Start task
-        task1.start();
-        System.out.println("Task Status: " + task1.getStatus());
-
-        // Complete task
-        task1.complete();
-        System.out.println("Task Status: " + task1.getStatus());
-
-        // Display timestamps
-        System.out.println("\nExecution Details");
-        System.out.println("Created At: " + task1.getCreatedAt());
-        System.out.println("Started At: " + task1.getStartedAt());
-        System.out.println("Completed At: " + task1.getCompletedAt());
-
-        System.out.println("\nTaskFlow demonstration finished.");
+        // Launch application
+        dashboard.start();
     }
 }

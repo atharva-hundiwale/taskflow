@@ -27,3 +27,6 @@ logs/
 # Operating system files
 .DS_Store
 Thumbs.db
+# Local project files
+/TaskFlow-V1-Review.zip
+/docs/examples/ResourceManagerTest.java

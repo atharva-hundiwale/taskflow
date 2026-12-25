@@ -2,111 +2,208 @@
 
 ### Intelligent Priority-Based Task Scheduling and Resource Management System
 
-![Java](https://img.shields.io/badge/Java-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![Version](https://img.shields.io/badge/Version-0.1.0-blue?style=flat-square)
-![Status](https://img.shields.io/badge/Status-In%20Development-orange?style=flat-square)
-![Architecture](https://img.shields.io/badge/Architecture-Modular-00796B?style=flat-square)
-![Git](https://img.shields.io/badge/Git-Version%20Control-F05032?style=flat-square&logo=git&logoColor=white)
+![Java](https://img.shields.io/badge/Java-21-orange)
+![Maven](https://img.shields.io/badge/Build-Maven-blue)
+![JUnit](https://img.shields.io/badge/JUnit-5-green)
+![Tests](https://img.shields.io/badge/Tests-141%20Passed-brightgreen)
+![Coverage](https://img.shields.io/badge/Instruction%20Coverage-96%25-brightgreen)
+![Version](https://img.shields.io/badge/Version-V1-blue)
 
-TaskFlow is a Java-based scheduling system under development that explores
-how computational workloads can be prioritized, managed and executed
-efficiently under limited computing resources.
+TaskFlow is a Java-based workload scheduling simulator that manages
+computational tasks according to priority, waiting time and available
+system resources.
 
-The project progressively introduces data structures, scheduling
-algorithms, resource allocation, concurrent execution and distributed
-computing concepts.
+The system implements multi-level priority scheduling, dynamic priority
+aging, resource allocation, controlled task execution and performance
+analytics.
+
+TaskFlow explores scheduling concepts used in operating systems,
+cloud infrastructure and distributed computing platforms.
+
+---
+
+## Project Highlights
+
+- Multi-level priority scheduling with four priority levels
+- Dynamic priority aging to reduce starvation
+- FIFO ordering for equal effective priorities
+- CPU and memory allocation simulation
+- HashMap-based task registry
+- Controlled task lifecycle management
+- Automatic resource recovery
+- Interactive command-line dashboard
+- Scheduling performance analytics
+- 141 automated JUnit tests
+- 96% instruction coverage using JaCoCo
+- Executable Maven JAR
 
 ---
 
 ## Table of Contents
 
-- [Overview](#overview)
 - [Problem Statement](#problem-statement)
-- [Current Implementation](#current-implementation)
-- [Task Lifecycle](#task-lifecycle)
+- [System Architecture](#system-architecture)
 - [Technology Stack](#technology-stack)
+- [Scheduling Algorithm](#scheduling-algorithm)
+- [Task Lifecycle](#task-lifecycle)
+- [Resource Management](#resource-management)
+- [Performance Benchmarks](#performance-benchmarks)
+- [Testing and Code Coverage](#testing-and-code-coverage)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
-- [Sample Output](#sample-output)
-- [Engineering Concepts](#engineering-concepts)
+- [Application Dashboard](#application-dashboard)
+- [Performance Analytics](#performance-analytics)
+- [Current Limitations](#current-limitations)
 - [Development Roadmap](#development-roadmap)
 - [Author](#author)
 
 ---
 
-## Overview
+## Problem Statement
 
-Modern computing environments frequently handle multiple workloads
-competing for limited CPU, memory and execution capacity.
+Computing systems frequently handle multiple workloads competing
+for limited CPU and memory resources.
 
-TaskFlow aims to provide a scheduling engine that considers task
-priority, resource requirements and execution constraints when
-determining which workloads should execute.
+Inefficient scheduling can result in:
 
-The project is inspired by scheduling concepts used in operating
-systems, cloud computing platforms and distributed workload management.
+- Delayed execution of critical workloads
+- Resource over-allocation
+- Increased task waiting time
+- Starvation of low-priority tasks
+- Inconsistent task lifecycle management
+
+TaskFlow addresses these challenges through priority-based scheduling,
+resource validation and dynamic priority adjustment.
 
 ### Example Workloads
 
 | Task | Priority | CPU Cores | RAM | Duration |
-|------|----------|-----------|-----|----------|
-| System Recovery | CRITICAL | 1 | 512 MB | 5 sec |
-| AI Model Training | HIGH | 4 | 8192 MB | 10 sec |
-| Database Backup | MEDIUM | 2 | 4096 MB | 8 sec |
-| Log Processing | LOW | 1 | 1024 MB | 3 sec |
-
-These examples illustrate the workloads the planned scheduling
-engine will manage.
+|---|---|---:|---:|---:|
+| Emergency Recovery | CRITICAL | 1 | 1024 MB | 1 sec |
+| AI Model Training | HIGH | 4 | 8192 MB | 5 sec |
+| Image Processing | HIGH | 2 | 2048 MB | 2 sec |
+| Database Backup | MEDIUM | 2 | 4096 MB | 3 sec |
+| Log Cleanup | LOW | 1 | 512 MB | 1 sec |
 
 ---
 
-## Problem Statement
+## System Architecture
 
-Computational workloads often compete for limited resources.
-Inefficient scheduling can result in:
+![TaskFlow System Architecture](docs/images/taskflow-architecture.svg)
 
-- Increased task waiting time
-- Resource underutilization
-- Delayed execution of critical workloads
-- Starvation of low-priority tasks
-- Inconsistent task lifecycle management
+### Component Responsibilities
 
-TaskFlow aims to address these challenges through priority-based
-scheduling, resource-aware execution and controlled task management.
+| Component | Responsibility |
+|---|---|
+| Main | Application initialization and dependency wiring |
+| ConsoleDashboard | User interaction and input handling |
+| Task | Task properties, validation and lifecycle |
+| TaskManager | Registration, lookup and cancellation |
+| TaskScheduler | Priority-based task selection |
+| AgingPolicy | Dynamic priority calculation |
+| ResourceManager | CPU and memory allocation |
+| ExecutionEngine | Execution coordination and resource recovery |
+| PerformanceAnalytics | Scheduling metrics and reporting |
 
 ---
 
-## Current Implementation
+## Technology Stack
 
-### V0.1.0 — Task Domain Model
+| Technology | Purpose |
+|---|---|
+| Java 21 | Core application development |
+| Java Collections Framework | Task storage and scheduling |
+| Java Time API | Lifecycle timestamps |
+| Maven | Build and dependency management |
+| JUnit 5 | Automated testing |
+| JaCoCo | Code coverage analysis |
+| Git | Version control |
+| GitHub | Source code hosting |
+| Mermaid | Architecture visualization |
 
-The current implementation establishes the foundation of the
-scheduling engine using Core Java.
+---
 
-| Feature | Status |
-|---------|--------|
-| Task creation | Implemented |
-| Priority representation | Implemented |
-| Input validation | Implemented |
-| Task lifecycle management | Implemented |
-| Invalid state transition protection | Implemented |
-| Lifecycle timestamp tracking | Implemented |
-| Console demonstration | Implemented |
-| Multiple task management | Planned |
-| Priority-based scheduling | Planned |
-| Resource allocation | Planned |
-| Concurrent execution | Planned |
+## Scheduling Algorithm
 
-The current console demonstration performs task state transitions.
-Actual workload execution and resource allocation will be introduced
-in subsequent versions.
+TaskFlow implements a multi-level priority scheduling algorithm
+with dynamic priority aging.
+
+### Priority Levels
+
+| Priority | Weight |
+|---|---:|
+| CRITICAL | 4 |
+| HIGH | 3 |
+| MEDIUM | 2 |
+| LOW | 1 |
+
+### Data Structures
+
+| Data Structure | Application |
+|---|---|
+| HashMap | Task registration and lookup |
+| EnumMap | Mapping priority levels to queues |
+| ArrayDeque | FIFO queue management |
+| PriorityQueue | Sorted scheduling dashboard snapshots |
+| Java Records | Scheduling metadata |
+| Comparator | Ordering by effective priority and submission sequence |
+
+### Scheduling Strategy
+
+1. A submitted task enters its original priority queue.
+2. The scheduler examines the first valid task from each queue.
+3. Effective priorities are calculated using waiting time.
+4. The task with the highest effective priority is selected.
+5. Equal effective priorities are resolved by submission order.
+6. Required CPU and memory resources are reserved.
+7. The task executes and releases its resources.
+
+### Dynamic Priority Aging
+
+Priority aging increases the effective priority of tasks that
+have waited for extended periods.
+
+The default aging interval is 10 seconds.
+
+```text
+Effective Priority =
+min(4, Original Priority + floor(Waiting Time / Aging Interval))
+```
+
+Example for a LOW priority task:
+
+| Waiting Time | Effective Priority |
+|---|---:|
+| 0 seconds | 1 |
+| 10 seconds | 2 |
+| 20 seconds | 3 |
+| 30 seconds | 4 |
+| 60 seconds | 4 |
+
+The original priority remains unchanged.
+
+When multiple tasks reach the same effective priority,
+the earliest submitted task is selected.
+
+### Time Complexity
+
+| Operation | Complexity |
+|---|---|
+| Task lookup | O(1) average |
+| Task registration | O(1) average |
+| Queue insertion | O(1) amortized |
+| Next task selection | O(1) amortized |
+| Next task retrieval | O(1) amortized |
+| Drain scheduling queues | O(n) amortized |
+| Count waiting tasks | O(n) |
+| Display sorted queue | O(n log n) |
+
+These scheduling complexities assume four fixed priority levels,
+uniform aging and lazy removal of cancelled tasks.
 
 ---
 
 ## Task Lifecycle
-
-TaskFlow implements a controlled state transition model to maintain
-consistency throughout a task's lifecycle.
 
 ```mermaid
 stateDiagram-v2
@@ -114,6 +211,7 @@ stateDiagram-v2
 
     PENDING --> QUEUED : queue()
     QUEUED --> RUNNING : start()
+
     RUNNING --> COMPLETED : complete()
     RUNNING --> FAILED : fail()
 
@@ -126,90 +224,204 @@ stateDiagram-v2
     CANCELLED --> [*]
 ```
 
-### Task States
-
 | State | Description |
-|-------|-------------|
+|---|---|
 | PENDING | Task has been created |
 | QUEUED | Task is waiting for execution |
-| RUNNING | Task has entered the execution state |
-| COMPLETED | Task has finished successfully |
-| FAILED | Task has encountered a failure |
-| CANCELLED | Task has been cancelled |
+| RUNNING | Task is executing |
+| COMPLETED | Task finished successfully |
+| FAILED | Task execution failed |
+| CANCELLED | Task was cancelled |
 
-Invalid state transitions are prevented using
+Invalid lifecycle transitions are prevented using
 `IllegalStateException`.
-
-### Priority Levels
-
-| Priority | Weight |
-|----------|--------|
-| CRITICAL | 4 |
-| HIGH | 3 |
-| MEDIUM | 2 |
-| LOW | 1 |
-
-Priority weights will be used by the scheduling engine to determine
-execution preference.
 
 ---
 
-## Technology Stack
+## Resource Management
 
-### Currently Used
+TaskFlow simulates a server with the following default capacity.
 
-| Technology | Purpose |
-|------------|---------|
-| Java 21 | Target development platform |
-| Java Time API | Lifecycle timestamp tracking |
-| Git | Version control |
-| GitHub | Source code hosting |
-| VS Code | Development environment |
+| Resource | Capacity |
+|---|---:|
+| CPU | 8 cores |
+| RAM | 16384 MB |
 
-### Planned Technologies
+### Resource Allocation Example
 
-| Technology | Purpose |
-|------------|---------|
-| Java Collections | Task storage and scheduling |
-| Maven | Build and dependency management |
-| JUnit | Automated testing |
-| JDBC | Database connectivity |
-| MySQL | Persistent task storage |
-| Spring Boot | Backend REST APIs |
-| ExecutorService | Concurrent task execution |
-| Docker | Containerization |
-| AWS | Cloud deployment |
-| GitHub Actions | Continuous integration and delivery |
+A task requires 4 CPU cores and 8192 MB RAM.
+
+| Resource | Before | During | After |
+|---|---:|---:|---:|
+| Available CPU | 8 | 4 | 8 |
+| Available RAM | 16384 MB | 8192 MB | 16384 MB |
+| CPU Utilization | 0% | 50% | 0% |
+| RAM Utilization | 0% | 50% | 0% |
+
+### Resource Safety
+
+- Rejects tasks exceeding maximum capacity.
+- Prevents duplicate resource allocation.
+- Validates allocation ownership.
+- Prevents invalid resource release.
+- Restores resources through a finally block.
+- Handles interrupted task execution.
+
+---
+
+## Performance Benchmarks
+
+### Scheduler Optimization
+
+The initial scheduler rebuilt a PriorityQueue whenever effective
+priorities were recalculated.
+
+This introduced repeated processing of every waiting task during
+each scheduling decision.
+
+The optimized implementation uses an EnumMap containing four
+ArrayDeque instances and compares only their valid head entries.
+
+### Preliminary Benchmark Results
+
+| Tasks | Original Scheduler | Optimized Scheduler | Speedup |
+|---:|---:|---:|---:|
+| 100 | 0.714 ms | 0.287 ms | 2.49x |
+| 500 | 15.800 ms | 1.122 ms | 14.08x |
+| 1,000 | 19.972 ms | 0.633 ms | 31.55x |
+| 5,000 | 305.739 ms | 2.694 ms | 113.49x |
+
+### Benchmark Environment
+
+- Java 21
+- Windows 11
+- Single JVM
+- Balanced priority distribution
+- Scheduler retrieval operations only
+- JVM warm-up before measurement
+
+The benchmark excludes task creation, submission and simulated
+workload execution.
+
+Results represent preliminary individual measurements on a local
+development machine. JVM optimization, garbage collection and
+hardware conditions may influence timings.
+
+### Run the Benchmark
+
+After compiling the test sources, run the following command
+on Windows.
+
+```powershell
+java -cp "target/classes;target/test-classes" com.atharva.taskflow.benchmark.SchedulerBenchmark
+```
+
+---
+
+## Testing and Code Coverage
+
+TaskFlow uses JUnit 5 for automated testing and JaCoCo for
+code coverage analysis.
+
+### Test Results
+
+| Test Suite | Tests |
+|---|---:|
+| TaskTest | 20 |
+| TaskManagerTest | 16 |
+| TaskSchedulerTest | 16 |
+| AgingPolicyTest | 15 |
+| ResourceManagerTest | 21 |
+| ExecutionEngineTest | 12 |
+| PerformanceAnalyticsTest | 16 |
+| ConsoleDashboardTest | 25 |
+| **Total** | **141** |
+
+| Result | Count |
+|---|---:|
+| Passed | 141 |
+| Failed | 0 |
+| Errors | 0 |
+| Skipped | 0 |
+
+### JaCoCo Coverage
+
+| Package | Instruction Coverage | Branch Coverage |
+|---|---:|---:|
+| Service | 100% | 100% |
+| Resource | 100% | 96% |
+| Analytics | 100% | 86% |
+| UI | 99% | 93% |
+| Model | 96% | 83% |
+| Scheduler | 95% | 84% |
+| Execution | 92% | 81% |
+| Application entry point | 0% | N/A |
+| **Overall** | **96%** | **88%** |
+
+The executable application entry point was manually verified
+through JAR startup and shutdown.
+
+### Run Tests
+
+```bash
+mvn test
+```
+
+### Generate Coverage Report
+
+```bash
+mvn clean verify
+```
+
+Open the generated report.
+
+```text
+target/site/jacoco/index.html
+```
 
 ---
 
 ## Project Structure
 
 ```text
-taskflow/
+TaskFlow/
+├── docs/
+│   ├── examples/
+│   └── images/
+│       └── taskflow-architecture.svg
 ├── src/
-│   └── main/
-│       └── java/
-│           └── com/
-│               └── atharva/
-│                   └── taskflow/
-│                       ├── model/
-│                       │   ├── Task.java
-│                       │   ├── TaskPriority.java
-│                       │   └── TaskStatus.java
-│                       └── Main.java
+│   ├── main/java/com/atharva/taskflow/
+│   │   ├── analytics/
+│   │   │   └── PerformanceAnalytics.java
+│   │   ├── execution/
+│   │   │   └── ExecutionEngine.java
+│   │   ├── model/
+│   │   │   ├── Task.java
+│   │   │   ├── TaskPriority.java
+│   │   │   └── TaskStatus.java
+│   │   ├── resource/
+│   │   │   └── ResourceManager.java
+│   │   ├── scheduler/
+│   │   │   ├── AgingPolicy.java
+│   │   │   └── TaskScheduler.java
+│   │   ├── service/
+│   │   │   └── TaskManager.java
+│   │   ├── ui/
+│   │   │   └── ConsoleDashboard.java
+│   │   └── Main.java
+│   └── test/java/com/atharva/taskflow/
+│       ├── analytics/
+│       ├── benchmark/
+│       ├── execution/
+│       ├── model/
+│       ├── resource/
+│       ├── scheduler/
+│       ├── service/
+│       └── ui/
 ├── .gitignore
+├── pom.xml
 └── README.md
 ```
-
-### Component Responsibilities
-
-| Component | Responsibility |
-|-----------|----------------|
-| Task.java | Task properties, validation and lifecycle management |
-| TaskPriority.java | Priority levels and numerical weights |
-| TaskStatus.java | Lifecycle states and terminal state detection |
-| Main.java | Application entry point and demonstration |
 
 ---
 
@@ -217,7 +429,8 @@ taskflow/
 
 ### Prerequisites
 
-- JDK 21 or later
+- JDK 21
+- Apache Maven
 - Git
 
 ### Clone the Repository
@@ -227,79 +440,133 @@ git clone https://github.com/atharva-hundiwale/taskflow.git
 cd taskflow
 ```
 
-### Compile the Application
-
-Run the following command from the project root.
+### Build and Test
 
 ```bash
-javac --release 21 -d out -sourcepath src/main/java src/main/java/com/atharva/taskflow/Main.java
+mvn clean verify
 ```
 
 ### Run the Application
 
 ```bash
-java -cp out com.atharva.taskflow.Main
+java -jar target/taskflow-1.0.0-SNAPSHOT.jar
 ```
-
-No external dependencies are required for the current implementation.
 
 ---
 
-## Sample Output
+## Application Dashboard
 
 ```text
-================================
-           TASKFLOW V1
-================================
+================================================
+                  TASKFLOW V1
+           RESOURCE MANAGEMENT SYSTEM
+================================================
 
-Task Created:
-Task{taskId=101, taskName='AI Model Training', priority=HIGH, status=PENDING, requiredCpu=4, requiredRam=8192 MB, executionTime=10000 ms}
+ CPU Available    : 8 / 8 Cores
+ RAM Available    : 16384 / 16384 MB
+ Registered Tasks : 0
+ Waiting Tasks    : 0
 
-Task Status: QUEUED
-Task Status: RUNNING
-Task Status: COMPLETED
-
-Execution Details
-Created At: 2026-12-20T15:30:01.460264Z
-Started At: 2026-12-20T15:30:01.477257400Z
-Completed At: 2026-12-20T15:30:01.477257400Z
-
-TaskFlow demonstration finished.
+================================================
+  1. Submit New Task
+  2. View All Tasks
+  3. Search Task by ID
+  4. View Next Scheduled Task
+  5. Execute Next Task
+  6. Execute All Tasks
+  7. Cancel Task
+  8. View Resource Utilization
+  9. View Task Statistics
+ 10. View Scheduling Queue & Aging
+ 11. View Performance Report
+  0. Exit
+================================================
 ```
 
-Timestamps vary between executions. The configured execution
-duration is currently stored as task metadata.
+### Example Execution
+
+```text
+[RUNNING] AI Model Training
+Priority: HIGH
+Execution Time: 5000 ms
+
+CPU: 4/8 available
+RAM: 8192/16384 MB available
+
+[COMPLETED] AI Model Training
+[RELEASED] Resources recovered.
+
+CPU: 8/8 available
+RAM: 16384/16384 MB available
+```
+
+---
+
+## Performance Analytics
+
+TaskFlow calculates the following scheduling metrics.
+
+| Metric | Calculation |
+|---|---|
+| Waiting Time | Start Time − Queue Time |
+| Execution Time | Completion Time − Start Time |
+| Turnaround Time | Completion Time − Queue Time |
+| Completion Rate | Completed Tasks / Total Tasks × 100 |
+| Failure Rate | Failed Tasks / Total Tasks × 100 |
+| Throughput | Completed Tasks / Observation Time |
+
+Timing averages are calculated using successfully completed tasks.
+
+### Sample Performance Report
+
+```text
+================================================
+           TASKFLOW PERFORMANCE REPORT
+================================================
+Total Tasks          : 3
+Completed Tasks      : 3
+Failed Tasks         : 0
+Cancelled Tasks      : 0
+------------------------------------------------
+Completion Rate      : 100.00%
+Failure Rate         : 0.00%
+------------------------------------------------
+Avg Waiting Time     : 52769.67 ms
+Avg Execution Time   : 2003.00 ms
+Avg Turnaround Time  : 54773.00 ms
+Max Waiting Time     : 87692 ms
+Min Waiting Time     : 11057 ms
+Throughput           : 0.0320 tasks/sec
+================================================
+```
 
 ---
 
 ## Engineering Concepts
 
-### Object-Oriented Programming
+- Object-oriented programming
+- Encapsulation and immutability
+- Constructor dependency injection
+- Separation of concerns
+- Exception handling
+- Defensive programming
+- State transition management
+- Algorithmic complexity analysis
+- Resource lifecycle management
+- Performance benchmarking
+- Automated regression testing
 
-- Encapsulation
-- Constructor-based initialization
-- Method overriding
-- Immutable task properties
-- Enum-based type safety
+---
 
-### Defensive Programming
+## Current Limitations
 
-- Input validation
-- Fail-fast exception handling
-- Controlled state transitions
-- Protection against repeated execution starts
-
-### Planned Data Structures and Algorithms
-
-| Data Structure / Algorithm | Application |
-|---------------------------|-------------|
-| HashMap | Efficient task lookup |
-| PriorityQueue | Priority-based task selection |
-| Binary Heap | Efficient queue operations |
-| Comparator | Custom task ordering |
-| FIFO | Scheduling baseline |
-| Priority Aging | Starvation prevention |
-| Shortest Job First | Scheduling performance comparison |
+- Task execution is sequential.
+- Tasks are stored in memory.
+- CPU and RAM allocation are simulated.
+- Workload execution uses Thread.sleep().
+- The console cannot accept commands during execution.
+- Application data is cleared after shutdown.
+- The scheduler operates within a single JVM.
 
 ---
 
@@ -308,70 +575,57 @@ duration is currently stored as task metadata.
 ### V1 — Core Scheduling Engine
 
 - [x] Task domain model
-- [x] Priority representation
-- [x] Task lifecycle management
-- [x] Input validation
-- [x] Console demonstration
-- [ ] HashMap-based task registry
-- [ ] PriorityQueue-based scheduling
-- [ ] CPU and memory allocation
-- [ ] Simulated workload execution
-- [ ] Priority aging
-- [ ] Scheduling performance metrics
-- [ ] Automated unit testing
+- [x] Priority-based scheduling
+- [x] Multi-level FIFO queues
+- [x] Dynamic priority aging
+- [x] Resource allocation and recovery
+- [x] Task execution simulation
+- [x] Interactive console dashboard
+- [x] Performance analytics
+- [x] Scheduler optimization
+- [x] Performance benchmarking
+- [x] Automated testing
+- [x] Code coverage analysis
+- [x] Executable JAR packaging
 
 ### V2 — Persistent Storage
 
-- [ ] MySQL database integration
-- [ ] JDBC connectivity
+- [ ] JDBC integration
+- [ ] MySQL database
+- [ ] Repository pattern
 - [ ] Task persistence
 - [ ] Execution history
 - [ ] Database indexing
+- [ ] Transaction management
 
 ### V3 — Backend Services
 
 - [ ] Spring Boot integration
 - [ ] REST API development
-- [ ] Thread pool management
-- [ ] Concurrent task execution
+- [ ] Concurrent execution
+- [ ] ExecutorService
+- [ ] Thread-safe resource management
 - [ ] API documentation
 - [ ] Integration testing
 
-### V4 — Cloud Deployment
+### V4 — Cloud Infrastructure
 
 - [ ] Docker containerization
 - [ ] AWS deployment
-- [ ] CI/CD pipelines
+- [ ] Automated deployment
 - [ ] Application monitoring
 - [ ] Centralized logging
 
-### V5 — Distributed Scheduling
+### V5 — Distributed and Intelligent Scheduling
 
 - [ ] Distributed worker architecture
 - [ ] Load balancing
 - [ ] Worker heartbeat monitoring
 - [ ] Automatic task retries
 - [ ] Failure recovery
-- [ ] Execution-time prediction
-- [ ] Intelligent scheduling strategies
-
----
-
-## Performance Evaluation
-
-Future versions will evaluate scheduling algorithms using the
-following performance metrics:
-
-- Average waiting time
-- Average turnaround time
-- Task throughput
-- CPU utilization
-- Memory utilization
-- Task completion rate
-- Starvation frequency
-
-Benchmark results will be published alongside reproducible
-workload configurations and testing methodology.
+- [ ] Execution time prediction
+- [ ] Adaptive scheduling strategies
+- [ ] Distributed resource management
 
 ---
 
@@ -379,13 +633,9 @@ workload configurations and testing methodology.
 
 **Atharva Hundiwale**
 
-BE Computer Engineering | 2027
+BE Computer Engineering | Class of 2027
 
 Interested in Java Backend Development, Cloud Computing,
 AI Infrastructure and Distributed Systems.
 
 [GitHub](https://github.com/atharva-hundiwale)
-
----
-
-**Project Status:** Active Development

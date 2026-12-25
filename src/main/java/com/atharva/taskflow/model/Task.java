@@ -19,6 +19,7 @@ public class Task {
 
     // Lifecycle timestamps
     private final Instant createdAt;
+    private Instant queuedAt;
     private Instant startedAt;
     private Instant completedAt;
 
@@ -68,18 +69,21 @@ public class Task {
         // Initialize lifecycle
         this.status = TaskStatus.PENDING;
         this.createdAt = Instant.now();
+        this.queuedAt = null;
         this.startedAt = null;
         this.completedAt = null;
     }
 
     // Move task into scheduling queue
     public void queue() {
+
         if (status != TaskStatus.PENDING) {
             throw new IllegalStateException(
                     "Only pending tasks can be queued");
         }
 
         this.status = TaskStatus.QUEUED;
+        this.queuedAt = Instant.now();
     }
 
     // Start task execution
@@ -160,6 +164,10 @@ public class Task {
 
     public Instant getStartedAt() {
         return startedAt;
+    }
+
+    public Instant getQueuedAt() {
+        return queuedAt;
     }
 
     public Instant getCompletedAt() {
